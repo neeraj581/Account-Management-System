@@ -1,66 +1,125 @@
+Perfect 👍 Adding a **Sample Usage Flow** will make your README much more practical and beginner-friendly. Here’s the updated version with that section included:
+
+---
+
 # Account Management System
 
-This is a console-based Account Management System developed in Java. It allows users to open, close, and manage different types of bank accounts, including checking and savings accounts. The system handles various banking operations like deposits, withdrawals, transfers, and includes specific features for each account type, such as interest calculation and Zakat deductions for savings accounts, and transaction fees for checking accounts.
+A **console-based Account Management System** developed in **Java**.
+This system allows users to **open, close, and manage bank accounts** (both **Savings** and **Checking** accounts). It supports essential banking operations such as **deposits, withdrawals, transfers, account statements**, and account-type–specific features like **interest calculation**, **Zakat deductions**, and **transaction fees**.
 
-## Features
+---
 
-  - **Open New Account**: Create either a **Savings Account** or a **Checking Account**.
-  - **Close Account**: Permanently close an existing account.
-  - **Login to Account**: Access your account to perform transactions.
-  - **Account Operations**:
-      - Check balance
-      - Make deposits
-      - Make withdrawals
-      - Transfer funds to another account
-      - Print a detailed account statement
-      - Calculate Zakat (for Savings Accounts)
-      - Calculate Interest (for Savings Accounts)
-  - **Administrative Functions**:
-      - Display all accounts
-      - Display all deductions (Zakat and transaction fees)
-      - Set a new interest rate for all savings accounts
+## ✨ Features
 
-## Getting Started
+* **Account Management**
+
+  * Open a new **Savings** or **Checking** account
+  * Close existing accounts
+  * Login to an account for transactions
+
+* **Account Operations**
+
+  * Check balance
+  * Deposit funds
+  * Withdraw funds
+  * Transfer money between accounts
+  * Print a detailed account statement
+  * **Savings Account only**:
+
+    * Calculate Zakat
+    * Calculate Interest
+
+* **Administrative Tools**
+
+  * View all accounts
+  * View all deductions (Zakat & fees)
+  * Update the global interest rate for savings accounts
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-  - Java Development Kit (JDK) 8 or higher installed on your machine.
+* Java Development Kit (**JDK 8 or higher**) installed
 
-### How to Run
+### Running the Application
 
-1.  **Clone the repository**:
+1. **Clone the repository**:
 
-    ```bash
-    git clone <repository-url>
-    ```
+   ```bash
+   git clone <repository-url>
+   ```
 
-2.  **Compile the Java files**:
-    Navigate to the project directory and compile all the `.java` files.
+2. **Compile the Java files**:
 
-    ```bash
-    cd Account_Management_System
-    javac *.java
-    ```
+   ```bash
+   cd Account_Management_System
+   javac *.java
+   ```
 
-3.  **Run the application**:
-    Execute the `Main` class to start the program.
+3. **Run the program**:
 
-    ```bash
-    java Account_Management_System.Main
-    ```
+   ```bash
+   java Account_Management_System.Main
+   ```
 
-## Class Diagram
+---
 
-The system is built with a clear object-oriented structure. The core classes are:
+## 🖥️ Sample Usage Flow
 
-  - `Main`: The entry point of the application. It contains the main menu and handles user input and navigation.
-  - `Customer`: Represents a customer with personal details like name, address, and phone number.
-  - `Account` (abstract class): The base class for all account types. It defines common behaviors such as making deposits, checking balances, and transferring amounts. It also includes abstract methods for operations specific to sub-classes like `makeWithdrawal` and `calculateZakat`.
-  - `CheckingAccount`: A sub-class of `Account`. It includes features like an overdraft limit and charges a transaction fee after a certain number of free transactions.
-  - `SavingsAccount`: A sub-class of `Account`. It supports interest calculation and Zakat deductions based on the account balance.
-  - `Transaction`: Represents a single transaction with details like amount, type (e.g., deposit, withdrawal), and a timestamp.
+Here’s how a typical session looks:
 
-<!-- end list -->
+1. **Open a new account**
+
+   * Choose whether to create a **Savings** or **Checking** account
+   * Enter customer details (name, address, phone)
+   * The system generates a unique account number
+
+2. **Login to your account**
+
+   * Enter your account number to access account operations
+
+3. **Perform operations**
+
+   * **Deposit**: Add funds to your account
+   * **Withdraw**: Take money out (checking overdraft/withdrawal rules)
+   * **Transfer**: Send funds to another account by entering its number
+   * **Check balance**: View your current balance
+   * **Print statement**: Get a list of all transactions with timestamps
+
+4. **Savings account extras**
+
+   * Calculate **interest** based on the set interest rate
+   * Deduct **Zakat** if applicable
+
+5. **Checking account extras**
+
+   * Track free transactions
+   * Apply transaction fees after the free limit is exceeded
+
+6. **Admin options**
+
+   * View all accounts and balances
+   * Review all deductions (Zakat and fees)
+   * Update the interest rate for all savings accounts
+
+---
+
+## 🏗️ System Design
+
+The project follows an **Object-Oriented Programming (OOP)** approach with clearly defined classes:
+
+* **Main**: Entry point of the program, handles menus and user navigation
+* **Customer**: Stores personal details (name, address, phone number)
+* **Account** *(abstract)*: Base class for common account behaviors (deposit, balance check, transfers, statement)
+* **CheckingAccount**: Inherits from `Account`, supports overdraft, transaction fees, and deductions
+* **SavingsAccount**: Inherits from `Account`, supports interest calculation and Zakat deductions
+* **Transaction**: Represents individual transactions with amount, type, and timestamp
+
+---
+
+## 📊 Class Diagram
 
 ```mermaid
 classDiagram
@@ -81,11 +140,11 @@ classDiagram
         -displayAllDeductions()
     }
     class Customer {
-        -String Name
-        -String Address
-        -String Phone_Number
+        -String name
+        -String address
+        -String phoneNumber
         -Account account
-        +Customer(name, address, PN, Acc)
+        +Customer(name, address, phone, account)
         +setName()
         +getAddress()
         +getPhoneNumber()
@@ -97,7 +156,7 @@ classDiagram
         #LocalDateTime accountOpeningTime
         #ArrayList<Transaction> transactionList
         #Customer customer
-        +Account(accountNumber, C)
+        +Account(accountNumber, customer)
         +setAccountNumber()
         +getBalance()
         +getAccountNumber()
@@ -113,11 +172,11 @@ classDiagram
     class CheckingAccount {
         -static double overDraftLimit
         -static double transactionFee
-        -static double numberOfFreeTransactions
-        -int transaction_count
-        -double totaLTransactionFees
+        -static double freeTransactions
+        -int transactionCount
+        -double totalTransactionFees
         -ArrayList<String> deductionList
-        +CheckingAccount(AccNum, C)
+        +CheckingAccount(accountNumber, customer)
         +canWithdraw(amount)
         +makeDeposit(amount)
         +makeWithdrawal(amount)
@@ -128,7 +187,7 @@ classDiagram
         -double interestRate
         -double totalZakat
         -ArrayList<String> zakatDeductionList
-        +SavingsAccount(accountNumber, C)
+        +SavingsAccount(accountNumber, customer)
         +setInterestRate(newRate)
         +getInterestRate()
         +calculateInterest()
@@ -141,7 +200,7 @@ classDiagram
         #double transactionAmount
         #String transactionType
         #LocalDateTime transactionTime
-        +Transaction(amount, t_type)
+        +Transaction(amount, type)
         +getTransactionTime()
         +getTransactionAmount()
         +getTransactionType()
@@ -154,3 +213,5 @@ classDiagram
     Account <|-- CheckingAccount
     Account <|-- SavingsAccount
 ```
+
+---
